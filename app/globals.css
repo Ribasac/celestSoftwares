@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Substrate - soft foundational tones */
+  --color-background: #edeff1;
+  --color-surface: #d9dcdf;
+  --color-subtle-outline: #b5b9bc;
+
+  /* Life - accent highlights, vitality */
+  --color-accent: #9ff5e3;
+  --color-accent-strong: #66efd5;
+  --color-accent-soft: #cffaf1;
+
+  /* Foreground - typography, readable content */
+  --color-text-primary: #0f1113;
+  --color-text-secondary: #44474a;
+  --color-text-inverse: #ffffff;
+
+  /* Controls - buttons, dark elements */
+  --color-control-dark: #1c1e20;
+  --color-control-hover: #2a2d30;
+
+  /* Hero Section */
+  --text-hero-h1: clamp(1.2rem, 4vw, 4.5rem);
+  --text-hero-h2: clamp(0.7rem, 1.6vw, 2rem);
+
+  /* Section Headings */
+  --text-heading-1: clamp(2rem, 5.5vw, 6rem);
+  --text-heading-2: clamp(1.5rem, 4vw, 5rem);
+
+  /* Subheadings / Lead text */
+  --text-subheading: clamp(1.2rem, 2.8vw, 3rem);
+
+  /* Body Text */
+  --text-body: clamp(1rem, 1.5vw, 1.5rem);
+
+  /* Small Text / Captions */
+  --text-small: clamp(0.8rem, 1vw, 1.1rem);
+
+  /* Navigation Menu */
+  --text-nav: clamp(0.9rem, 1.4vw, 1.5rem);
+
+  /* Buttons */
+  --text-button: clamp(0.7rem, 1vw, 1.2rem);
+
+  /* Section padding */
+  --spacing-section-y: clamp(
+    1.5rem,
+    4vw,
+    5rem
+  ); /* Vertical padding for large sections */
+  --spacing-section-x: clamp(
+    0.5rem,
+    2.5vw,
+    3rem
+  ); /* Horizontal padding for large sections */
+
+  /* Content padding (inner elements inside sections) */
+  --spacing-content-y: clamp(1.5rem, 4vw, 6rem);
+  --spacing-content-x: clamp(1rem, 3vw, 4rem);
+
+  /* Card / Box padding */
+  --spacing-card: clamp(1rem, 2vw, 2.5rem);
+
+  /* Small UI elements (buttons, inputs) */
+  --spacing-md: clamp(0.75rem, 1.8vw, 2.25rem);
+  --spacing-sm: clamp(0.5rem, 1.2vw, 1.5rem);
+  --spacing-xs: clamp(0.25rem, 0.8vw, 1rem);
+
+  /* clamp(min-px, preferred-vw, max-px) */
+
+  --radius-none: 0;
+
+  /* Small: 2px ↔︎ 4px, pref 0.5vw */
+  --radius-sm: clamp(2px, 0.5vw, 4px);
+
+  /* Medium: 4px ↔︎ 8px, pref 1vw */
+  --radius-md: clamp(4px, 1vw, 8px);
+
+  /* Large: 8px ↔︎ 16px, pref 2vw */
+  --radius-lg: clamp(8px, 2vw, 16px);
+
+  /* XL: 12px ↔︎ 24px, pref 3vw */
+  --radius-xl: clamp(12px, 3vw, 24px);
+
+  /* 2XL: 16px ↔︎ 32px, pref 4vw */
+  --radius-2xl: clamp(16px, 4vw, 32px);
+
+  /* 3XL: 24px ↔︎ 48px, pref 6vw */
+  --radius-3xl: clamp(24px, 6vw, 48px);
+
+  /* Full pill/circle */
+  --radius-full: 50%;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Colors */
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-subtle-outline: var(--color-subtle-outline);
+
+  --color-accent: var(--color-accent);
+  --color-accent-strong: var(--color-accent-strong);
+  --color-accent-soft: var(--color-accent-soft);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-inverse: var(--color-text-inverse);
+
+  --color-control-dark: var(--color-control-dark);
+  --color-control-hover: var(--color-control-hover);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Typography Sizes (text-*) */
+  --text-hero-h1: var(--text-hero-h1);
+  --text-hero-h2: var(--text-hero-h2);
+  --text-heading-1: var(--text-heading-1);
+  --text-heading-2: var(--text-heading-2);
+  --text-subheading: var(--text-subheading);
+  --text-body: var(--text-body);
+  --text-small: var(--text-small);
+  --text-nav: var(--text-nav);
+  --text-button: var(--text-button);
+
+  --spacing-section-y: var(--spacing-section-y);
+  --spacing-section-x: var(--spacing-section-x);
+  --spacing-content-y: var(--spacing-content-y);
+  --spacing-content-x: var(--spacing-content-x);
+  --spacing-card: var(--spacing-card);
+  --spacing-md: var(--spacing-md);
+  --spacing-sm: var(--spacing-sm);
+  --spacing-xs: var(--spacing-xs);
+
+  --radius-none: var(--radius-none);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-3xl: var(--radius-3xl);
+  --radius-full: var(--radius-full);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2 {
+  line-height: 1;
 }
